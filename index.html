@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ミズカラ理論体系 | 組織変革・個人変革フレームワーク</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:   #0D1F4E;
+      --navy2:  #162454;
+      --blue:   #1D3D8F;
+      --blue2:  #2553B8;
+      --gold:   #C8A84B;
+      --gold2:  #E2C06A;
+      --text:   #1A1A2E;
+      --text2:  #3D3D5C;
+      --muted:  #6B6B8A;
+      --border: #D8DBE8;
+      --bg:     #FFFFFF;
+      --bg2:    #F4F6FC;
+      --bg3:    #EDF0F8;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .logo-en {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    .logo-ja {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text2);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: var(--navy);
+      background-image:
+        radial-gradient(ellipse at 70% 50%, rgba(37,83,184,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(200,168,75,0.1) 0%, transparent 50%);
+      color: #fff;
+      padding: 100px 40px 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--gold2);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.06em;
+    }
+
+    /* ===== TOC ===== */
+    .toc-section {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 40px;
+    }
+
+    .toc-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .toc-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .toc-grid a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 13px;
+      border-radius: var(--radius);
+      transition: all 0.15s;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .toc-grid a:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: rgba(29,61,143,0.03);
+    }
+
+    .toc-grid a .toc-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      min-width: 22px;
+    }
+
+    /* ===== SECTION WRAPPER ===== */
+    .section { padding: 80px 40px; }
+    .section:nth-child(even) { background: var(--bg2); }
+    .section:nth-child(odd) { background: var(--bg); }
+
+    .section-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-head {
+      margin-bottom: 52px;
+    }
+
+    .section-en {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.5;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--navy);
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 40px 0 14px;
+      padding-left: 14px;
+      border-left: 3px solid var(--blue);
+    }
+
+    h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 28px 0 10px;
+    }
+
+    p {
+      color: var(--text2);
+      margin-bottom: 14px;
+      font-size: 14.5px;
+    }
+
+    strong { color: var(--navy); font-weight: 700; }
+
+    /* ===== BLOCKQUOTE ===== */
+    blockquote {
+      background: linear-gradient(135deg, rgba(29,61,143,0.04), rgba(200,168,75,0.04));
+      border-left: 3px solid var(--gold);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    blockquote p {
+      color: var(--navy);
+      font-size: 14.5px;
+      line-height: 1.9;
+      margin: 0;
+      font-style: normal;
+    }
+
+    /* ===== PRE / CODE ===== */
+    pre {
+      background: var(--navy);
+      color: #a8d8a8;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin: 16px 0;
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 12.5px;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    code {
+      background: rgba(29,61,143,0.07);
+      border: 1px solid rgba(29,61,143,0.15);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: 'SF Mono', monospace;
+      font-size: 0.87em;
+      color: var(--blue);
+    }
+
+    pre code { background: none; border: none; padding: 0; color: inherit; }
+
+    /* ===== TABLES ===== */
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+    }
+
+    thead { background: var(--navy); }
+
+    th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.9);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text2);
+      vertical-align: top;
+    }
+
+    tbody tr:hover { background: var(--bg3); }
+
+    /* ===== COMPARE ===== */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .cbox {
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+    }
+
+    .cbox.neg { background: #FDF2F2; border-color: #E8C0C0; }
+    .cbox.pos { background: #F1F6FF; border-color: #B8CCF0; }
+
+    .cbox .chead {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid currentColor;
+    }
+
+    .cbox.neg .chead { color: #C0392B; border-color: #E8C0C0; }
+    .cbox.pos .chead { color: var(--blue); border-color: #B8CCF0; }
+
+    .cbox ul { list-style: none; }
+    .cbox ul li {
+      display: flex;
+      gap: 8px;
+      font-size: 13px;
+      padding: 4px 0;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .cbox.neg ul li::before { content: '—'; color: #C0392B; min-width: 14px; font-weight: 700; }
+    .cbox.pos ul li::before { content: '✓'; color: var(--blue); min-width: 14px; font-weight: 700; }
+
+    /* ===== NUMBERED STEPS ===== */
+    .step-list { margin: 20px 0; }
+
+    .step-item {
+      display: flex;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-item:last-child { border-bottom: none; }
+
+    .step-num-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 36px;
+      padding-top: 2px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .step-line {
+      width: 1px;
+      flex: 1;
+      min-height: 16px;
+      background: var(--border);
+      margin: 6px 0;
+    }
+
+    .step-body { padding-top: 6px; }
+    .step-body .stitle {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .step-body .sdesc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ===== CYCLE / FLOW ===== */
+    .flow {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin: 20px 0;
+    }
+
+    .flow-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 8px 0;
+    }
+
+    .flow-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 32px;
+    }
+
+    .flow-badge {
+      width: 32px;
+      height: 32px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .flow-connector {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .flow-text {
+      padding-top: 6px;
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .flow-text strong { color: var(--navy); }
+
+    /* ===== CARD GRID ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .ccard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border-top: 3px solid var(--navy);
+    }
+
+    .ccard .clabel {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .ccard .cval {
+      font-size: 13.5px;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    /* ===== HIGHLIGHT BOX ===== */
+    .highlight {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin: 20px 0;
+    }
+
+    .highlight p { color: rgba(255,255,255,0.85); margin: 0; }
+    .highlight strong { color: #fff; }
+
+    /* ===== HR ===== */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ===== LIST ===== */
+    ul, ol { padding-left: 22px; margin: 10px 0; }
+    li { margin: 5px 0; color: var(--text2); font-size: 14.5px; }
+    ul li::marker { color: var(--blue); }
+    ol li::marker { color: var(--navy); font-weight: 700; }
+
+    /* ===== SUMMARY SECTION ===== */
+    .summary-section {
+      background: var(--navy);
+      color: #fff;
+      padding: 80px 40px;
+    }
+
+    .summary-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .summary-section .section-en { color: var(--gold2); }
+
+    .summary-section h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 44px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .summary-col h3 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold2);
+      border: none;
+      padding: 0;
+      margin: 0 0 16px;
+    }
+
+    .summary-col ol {
+      padding-left: 20px;
+    }
+
+    .summary-col ol li {
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .summary-col ol li strong { color: #fff; }
+
+    .mission-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(200,168,75,0.4);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      text-align: center;
+    }
+
+    .mission-box p {
+      color: rgba(255,255,255,0.82);
+      font-size: 15px;
+      line-height: 2;
+      margin: 0;
+    }
+
+    .mission-box strong {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      color: #fff;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #08112B;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 32px 40px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-inner { padding: 0 20px; }
+      nav { display: none; }
+      .hero { padding: 60px 24px 56px; }
+      .hero h1 { font-size: 28px; }
+      .section { padding: 56px 24px; }
+      .compare { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr 1fr; }
+      .toc-section { padding: 32px 24px; }
+      .toc-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-en">Mizukara Inc.</div>
+      <div class="logo-ja">ミズカラ理論体系</div>
+    </div>
+    <nav>
+      <a href="#s1">問題の本質</a>
+      <a href="#s3">認知の原理</a>
+      <a href="#s6">組織変革</a>
+      <a href="#s7">6STEP</a>
+      <a href="#summary">まとめ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Theory Framework — Mizukara</div>
+  <h1>ミズカラ理論体系</h1>
+  <p class="hero-sub">組織変革・個人変革における独自フレームワーク<br>認知科学に基づくコーチングアプローチの全体像</p>
+  <div class="hero-meta">
+    <span>株式会社ミズカラ（旧GOAL-B）</span>
+    <span>認知科学コーチ養成講座（JCC）</span>
+    <span>組織コーチングプログラム</span>
+  </div>
+</section>
+
+<!-- TOC -->
+<div class="toc-section">
+  <div class="toc-inner">
+    <div class="toc-label">Contents — 目次</div>
+    <div class="toc-grid">
+      <a href="#s1"><span class="toc-num">01</span>ミズカラが解決する問題の本質</a>
+      <a href="#s2"><span class="toc-num">02</span>変革の構造モデル：Be/Do/Have</a>
+      <a href="#s3"><span class="toc-num">03</span>人間の認知の原理原則</a>
+      <a href="#s4"><span class="toc-num">04</span>個人変革の理論</a>
+      <a href="#s5"><span class="toc-num">05</span>GOAL設定の理論</a>
+      <a href="#s6"><span class="toc-num">06</span>組織変革の理論</a>
+      <a href="#s7"><span class="toc-num">07</span>戦略・戦術の6STEP</a>
+      <a href="#s8"><span class="toc-num">08</span>エフィカシーとカルチャーの設計</a>
+      <a href="#s9"><span class="toc-num">09</span>言葉が組織をつくる</a>
+      <a href="#s10"><span class="toc-num">10</span>組織変革の全体ロードマップ</a>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<section class="section" id="s1">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">01 — Core Problem</div>
+      <h2>ミズカラが解決する問題の本質</h2>
+    </div>
+
+    <p>多くの組織変革が失敗する理由は、<strong>間違った問題を解こうとしているから</strong>である。</p>
+
+    <div class="compare">
+      <div class="cbox neg">
+        <div class="chead">よくある誤解</div>
+        <ul>
+          <li>メンバーが動かないのは、やる気がないから</li>
+          <li>組織が変わらないのは、スキルが足りないから</li>
+        </ul>
+      </div>
+      <div class="cbox pos">
+        <div class="chead">ミズカラの見立て</div>
+        <ul>
+          <li>動かないのは、GOALが自分事になっていないから（構造の問題）</li>
+          <li>変わらないのは、在り方（Be）が変わっていないから（適応課題）</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>技術課題 vs 適応課題</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>技術課題</th><th>適応課題</th></tr></thead>
+        <tbody>
+          <tr><td>問題の性質</td><td>既存の知識・スキルで解決可能</td><td>価値観・在り方の変容が必要</td></tr>
+          <tr><td>解決策</td><td>外部専門家・マニュアルの導入</td><td>当事者自身の変容プロセス</td></tr>
+          <tr><td>例</td><td>営業ノウハウ研修・システム導入</td><td>リーダーの認知・文化の変革</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>組織に蔓延している問題の多くは<strong>適応課題</strong>である。スキル研修・制度変更では解決しない。</p>
+
+    <blockquote>
+      <p>「行動（Do）や結果（Have）に働きかけるのではなく、根本の在り方（Be）から変えることで、持続的な主体性を生み出す」</p>
+    </blockquote>
+
+    <div class="compare">
+      <div class="cbox neg">
+        <div class="chead">従来のマネジメント</div>
+        <ul>
+          <li>指示・管理・スキル研修</li>
+          <li>一時的な行動変化</li>
+          <li>継続しない</li>
+        </ul>
+      </div>
+      <div class="cbox pos">
+        <div class="chead">ミズカラのアプローチ</div>
+        <ul>
+          <li>認知科学に基づいてBeを変える</li>
+          <li>感情が動く → 行動が変わる</li>
+          <li>結果が変わる（持続する）</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote>
+      <p>知識を仕入れることは学びではない。学びは自己の体験からしか得られない。<br>
+      「知識がある」ことと「真理に基づいて生きようとする」こと、この2つは全くもって別物である。</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="section" id="s2">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">02 — Structure Model</div>
+      <h2>変革の構造モデル：Be/Do/Have</h2>
+    </div>
+
+    <h3>因果の連鎖</h3>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-badge">Be</div><div class="flow-connector"></div></div>
+        <div class="flow-text"><strong>信念・価値観・在り方</strong> — 根本。ここが変わらなければ何も変わらない</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-badge">↓</div><div class="flow-connector"></div></div>
+        <div class="flow-text"><strong>感情</strong> — Beによって動かされる</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-badge">Do</div><div class="flow-connector"></div></div>
+        <div class="flow-text"><strong>行動</strong> — 感情から生まれる</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-badge">Have</div></div>
+        <div class="flow-text"><strong>結果</strong> — 行動の積み重ねが結果になる</div>
+      </div>
+    </div>
+
+    <blockquote>
+      <p><strong>最重要原則：</strong>結果（Have）を変えたければ、行動（Do）を変えるだけでは不十分。根本にある在り方（Be）を変えなければ、変化は持続しない。</p>
+    </blockquote>
+
+    <h3>自己適用（体現）の4フェーズ</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>フェーズ</th><th>状態</th><th>説明</th></tr></thead>
+        <tbody>
+          <tr><td>フェーズ1</td><td><strong>知る</strong></td><td>理論・概念の理解</td></tr>
+          <tr><td>フェーズ2</td><td><strong>やる</strong></td><td>実践・体験への移行</td></tr>
+          <tr><td>フェーズ3</td><td><strong>できる</strong></td><td>体得・自己適用（体現）</td></tr>
+          <tr><td>フェーズ4</td><td><strong>高精度にできる</strong></td><td>コンテキストから高精度なコンテンツを創発し続ける</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote>
+      <p>「やろう」とするのではなく「ただ、やる」<br>
+      「構え・狙え・撃て！」ではなく「構え・撃て！・狙え！」</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="section" id="s3">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">03 — Cognitive Principles</div>
+      <h2>人間の認知の原理原則</h2>
+    </div>
+
+    <h3>3-1. 現状維持バイアス（脳の機能）</h3>
+    <p>人間の最も根本的な本能は「<strong>変わりたくない</strong>（現状維持）」。「変われない」のは本人の問題ではなく、<strong>脳の機能</strong>である。</p>
+
+    <div class="compare">
+      <div class="cbox neg">
+        <div class="chead">一般的な思考</div>
+        <ul><li>過去 → 現在 → 未来（現状維持）</li></ul>
+      </div>
+      <div class="cbox pos">
+        <div class="chead">ブレイクスルー思考</div>
+        <ul><li>GOAL（未来）→ 現在 → 「どうしたら達成できるか？」</li></ul>
+      </div>
+    </div>
+
+    <h3>3-2. コンフォートゾーンとビリーフシステム</h3>
+    <div class="card-grid">
+      <div class="ccard">
+        <div class="clabel">コンフォートゾーン</div>
+        <div class="cval">心理的に安全と感じる現状の範囲。人は常に現状に引き戻されようとする</div>
+      </div>
+      <div class="ccard">
+        <div class="clabel">ビリーフシステム</div>
+        <div class="cval">無意識に信じている「世界の見え方」の体系。ビリーフが変わると、見える世界が変わる</div>
+      </div>
+      <div class="ccard">
+        <div class="clabel">スコトーマ</div>
+        <div class="cval">心理的盲点。人は見たいものしか見ない</div>
+      </div>
+      <div class="ccard">
+        <div class="clabel">RAS（網様体賦活系）</div>
+        <div class="cval">ビリーフに合った情報だけを意識に届けるフィルター機能</div>
+      </div>
+    </div>
+
+    <h3>3-3. 解釈製造機能（ファクト vs ストーリー）</h3>
+    <div class="compare">
+      <div class="cbox neg">
+        <div class="chead">ファクト（事実）</div>
+        <ul><li>嘘や偽りがない本当の事柄 — 1つしかない</li></ul>
+      </div>
+      <div class="cbox pos">
+        <div class="chead">ストーリー（解釈）</div>
+        <ul><li>人の数だけ無数に存在するお話</li><li>自分でコントロールできる</li></ul>
+      </div>
+    </div>
+
+    <h3>3-4. フィードバック vs フィードフォワード</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>フィードバック（FB）</th><th>フィードフォワード（FF）</th></tr></thead>
+        <tbody>
+          <tr><td>方向</td><td>過去（WHY）</td><td><strong>未来（HOW）</strong></td></tr>
+          <tr><td>問い</td><td>なぜできなかったのか？</td><td><strong>どうしたら達成できるか？</strong></td></tr>
+          <tr><td>効果</td><td>ネガティブな解釈を引き出す</td><td><strong>最高な解答・戦略を引き出す</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <blockquote>
+      <p>人間は問いに抗えない生き物である。問いの質が、思考・行動・結果の質を決める。</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="section" id="s4">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">04 — Individual Transformation</div>
+      <h2>個人変革の理論</h2>
+    </div>
+
+    <p>主体性が生まれる体験設計は<strong>3フェーズ × 9体験</strong>で構成される。</p>
+
+    <h3>フェーズ1「知るフェーズ」— 安全な場で自分だけのGOALと出会う</h3>
+
+    <h4>体験①：心理的安全性の確立（4つの不安）</h4>
+    <div class="card-grid">
+      <div class="ccard"><div class="clabel">無知の不安</div><div class="cval">「無知な人物」と思われる不安</div></div>
+      <div class="ccard"><div class="clabel">無能の不安</div><div class="cval">「無能な人物」と思われる不安</div></div>
+      <div class="ccard"><div class="clabel">否定の不安</div><div class="cval">「否定的な人物」と思われる不安</div></div>
+      <div class="ccard"><div class="clabel">邪魔の不安</div><div class="cval">「邪魔な人物」と思われる不安</div></div>
+    </div>
+
+    <h4>体験③：自分事化されたGOALの言語化</h4>
+    <div class="compare">
+      <div class="cbox neg">
+        <div class="chead">やらされGOAL</div>
+        <ul>
+          <li>会社から与えられた数字（定量GOAL）</li>
+          <li>目的や意味が見えない</li>
+          <li>エネルギーが湧かない</li>
+        </ul>
+      </div>
+      <div class="cbox pos">
+        <div class="chead">やりたいGOAL</div>
+        <ul>
+          <li>自分が成し遂げたいこと（定性GOAL）</li>
+          <li>目的や意味が明確</li>
+          <li>エネルギーが湧き続ける</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>フェーズ2「やるフェーズ」— なぜ動けないのかを理解し、行動の設計図を持つ</h3>
+
+    <h4>体験⑤：GOALのネガティブな3つの習性への対処</h4>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">01</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="stitle">GOALを忘れていく</div>
+          <div class="sdesc">日常の忙しさの中で、意識から抜け落ちる → 週次・日次のGOAL共有で対処</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">02</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="stitle">GOALを下げていく</div>
+          <div class="sdesc">ハードルを下げて「できそう」な目標にしてしまう → 月次レビューで振り返り</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">03</div></div>
+        <div class="step-body">
+          <div class="stitle">GOALを置いたまま放置する</div>
+          <div class="sdesc">設定しただけで満足し、行動につながらない → アクションプランの仕組み化</div>
+        </div>
+      </div>
+    </div>
+
+    <blockquote>
+      <p><strong>「頑張れなかったのは意志の問題ではなく、仕組みがなかったから」</strong></p>
+    </blockquote>
+
+    <h4>体験⑥：アクションプランへのコミット — 効果的なアクションプランの3条件</h4>
+    <div class="card-grid">
+      <div class="ccard"><div class="clabel">条件①</div><div class="cval">100%コントロール可能（自分の意思で必ず実行できる）</div></div>
+      <div class="ccard"><div class="clabel">条件②</div><div class="cval">数字が明確（期日・クオリティ・量）</div></div>
+      <div class="ccard"><div class="clabel">条件③</div><div class="cval">獲得する成果が明確（このアクションで何が変わるかわかる）</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="section" id="s5">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">05 — Goal Setting</div>
+      <h2>GOAL設定の理論</h2>
+    </div>
+
+    <h3>GOALの3種類</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>種類</th><th>内容</th><th>要件</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ビジョン</strong></td><td>社外に向けた存在意義・方向性</td><td>測定不可能・達成不可能・期日なし・社外向け</td></tr>
+          <tr><td><strong>定性GOAL</strong></td><td>期日と状態で表す（意味）</td><td>測定可能・達成可能・期日あり・社内向け</td></tr>
+          <tr><td><strong>定量GOAL</strong></td><td>期日と数値で表す（数字）</td><td>到達点が明確かつ測定可能・数字（期日・質・量）で設定</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote>
+      <p><strong>「数字（定量）が意味（定性）を超えることはない」</strong><br>
+      定量GOALだけでは人は本気で動かない。定性GOAL（なぜやるか・どんな状態か）が行動のエネルギー源になる。</p>
+    </blockquote>
+
+    <h3>マイルストーン設定の2原則</h3>
+    <div class="card-grid">
+      <div class="ccard">
+        <div class="clabel">リアリティ・トリガーの法則</div>
+        <div class="cval">人間は臨場感（現実感）を感じなければ、感情も行動も働かない。行動とは臨場感の関数である。人は「可能性」からは動かない。「現実感」から動く。</div>
+      </div>
+      <div class="ccard">
+        <div class="clabel">パーキンソンの法則</div>
+        <div class="cval">仕事の量は、与えられた時間をすべて満たすまで膨張する。時間制限があるほど、優先順位を作り始め生産性が上がる。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section class="section" id="s6">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">06 — Organizational Transformation</div>
+      <h2>組織変革の理論</h2>
+    </div>
+
+    <h3>6-1. 心理的安全性（Google Project Aristotle研究）</h3>
+    <p>成果を出すチームの最重要条件。チームの中でリスクを取っても安全だという信念。4つの不安を取り除くことで醸成される。</p>
+
+    <h3>6-2. コミュニケーションの3段階</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>種類</th><th>意味</th><th>組織での活用</th></tr></thead>
+        <tbody>
+          <tr><td>了解</td><td>内容を理解した</td><td>情報伝達</td></tr>
+          <tr><td><strong>合意</strong></td><td>賛成・同意した</td><td><strong>組織の意思決定（推奨）</strong></td></tr>
+          <tr><td>一致</td><td>全員が完全に同じ考え</td><td>実質不可能</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6-3. 前進 vs 後退コミュニケーション</h3>
+    <div class="compare">
+      <div class="cbox pos">
+        <div class="chead">前進コミュニケーション</div>
+        <ul>
+          <li>要求（「〜してほしい」）</li>
+          <li>宣言（「〜します」）</li>
+          <li>提案（「〜はどうか？」）</li>
+          <li>結論（「〜だ」）</li>
+        </ul>
+      </div>
+      <div class="cbox neg">
+        <div class="chead">後退コミュニケーション</div>
+        <ul>
+          <li>不満（「〜が嫌だ」）</li>
+          <li>文句（「〜はダメだ」）</li>
+          <li>否定（「〜は違う」）</li>
+          <li>感想（「〜な気がする」）</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>6-4. 組織硬直のメカニズム</h3>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-badge">1</div><div class="flow-connector"></div></div>
+        <div class="flow-text">創業初期：絆・情熱・熱量で成果（共同体で回る）</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-badge">2</div><div class="flow-connector"></div></div>
+        <div class="flow-text">成功・規模拡大 → 量的変化（人・事業・問題が増える）</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-badge">3</div><div class="flow-connector"></div></div>
+        <div class="flow-text">質的変化が必要（新しいマネジメント構造が必要）</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-badge">4</div><div class="flow-connector"></div></div>
+        <div class="flow-text">「成長の記憶」からくる情動的偏見が変化をブロック</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-badge">!</div></div>
+        <div class="flow-text"><strong>「言っても無駄」が始まる ← 組織硬直の初期症状は「喧嘩」ではなく「沈黙」</strong></div>
+      </div>
+    </div>
+
+    <blockquote>
+      <p>組織は「人で回る時代」から「構造で回る時代」へ進化させることが、最大の分岐点。</p>
+    </blockquote>
+
+    <h3>6-5. ヒュブリス症候群（成功が組織を壊す）</h3>
+    <div class="highlight">
+      <p><strong>危険なサイン：</strong>反対意見が減る・「空気」が正解になる・「誰が言ったか」が強くなる・批判がネガティブ扱いされる</p>
+      <br>
+      <p><strong>危険な言葉：</strong>「市場が理解していない」「ユーザー教育が必要」「自分たちの思想は正しい」</p>
+    </div>
+    <blockquote>
+      <p>最も危険な組織：「自分たちは良いことをしている」と信じ切っている会社。<br>
+      強い組織とは「正しい組織」ではなく、「自分たちが間違う可能性」を持ち続けられる組織。</p>
+    </blockquote>
+
+    <h3>6-6. カルチャーの設計：カルト・セクト・チャーチ</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>レベル</th><th>役割</th></tr></thead>
+        <tbody>
+          <tr><td><strong>カルト（メンバー）</strong></td><td>同じ価値観を持つグループ。文化を体現・体感する</td></tr>
+          <tr><td><strong>セクト（リーダー）</strong></td><td>カルチャーを守り、グループに合う人材を選別・育成する</td></tr>
+          <tr><td><strong>チャーチ（代表）</strong></td><td>カルチャーを守り、新しく入る人を迎えて育てる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <blockquote>
+      <p>カルチャーは「選んだもの」ではなく「適応した結果」。だからこそ、<strong>意図的に設計できる</strong>。</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- SECTION 7 -->
+<section class="section" id="s7">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">07 — 6 Step Framework</div>
+      <h2>実践フレームワーク：戦略・戦術の6STEP</h2>
+    </div>
+
+    <h3>7-1. ブレイクスルー・レントゲン・コンテキストシフト</h3>
+    <div class="card-grid">
+      <div class="ccard">
+        <div class="clabel">ブレイクスルー</div>
+        <div class="cval">現状の枠（コンフォートゾーン）を大きく突破すること</div>
+      </div>
+      <div class="ccard">
+        <div class="clabel">レントゲン</div>
+        <div class="cval">現状の数字・事実・データを正確に把握すること</div>
+      </div>
+      <div class="ccard">
+        <div class="clabel">コンテキストシフト</div>
+        <div class="cval">現状の「前提・枠組み」を書き換えること。やり方ではなく枠組みを変える</div>
+      </div>
+    </div>
+
+    <h4>コンテキストシフトの実例</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指標</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>事業定義</td><td>パーソナルコーチング</td><td>キャリアコーチング</td></tr>
+          <tr><td>単価</td><td>29.8万円</td><td>75万円</td></tr>
+          <tr><td>市場規模</td><td>30億円</td><td>3,800億円</td></tr>
+          <tr><td>成約率</td><td>14.8%</td><td>42.0%</td></tr>
+          <tr><td>組織</td><td>コーチ兼セールス</td><td>コーチ部署とセールス部署（分業）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7-2. 思考の6STEP</h3>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">01</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="stitle">計画：方向性の設定</div>
+          <div class="sdesc">GOALは何か（期日・到達地点）／価値が高いフォーカス領域はどこか／どのようなアイデアがあるか</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">02</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="stitle">決断：戦略の意思決定</div>
+          <div class="sdesc">最も価値の高いフォーカス領域はどこか／やらない事は何か（捨てる勇気）／GOALは何か／リーダーは誰か</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">03</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="stitle">実行：アクションプランの設定</div>
+          <div class="sdesc">100%コントロール可能なアクションプランは何か／数字（期日・質・量）が含まれているか／担当は誰か</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">04</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="stitle">確認：進捗の振り返り</div>
+          <div class="sdesc">GOAL・実績・GAPの確認／重要指標の確認／アクションの遂行確認</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">05</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="stitle">特定：問題・課題の特定（レントゲン）</div>
+          <div class="sdesc">問題は何か（起きている事象）／事実やデータは何か（レントゲン）／課題は何か（解決すべき根本）</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">06</div></div>
+        <div class="step-body">
+          <div class="stitle">改善：理想・方針・次のアクション</div>
+          <div class="sdesc">理想は何か／方針は何か／アクションプランは何か</div>
+        </div>
+      </div>
+    </div>
+
+    <blockquote>
+      <p>事実・課題・理想・方針の4ステップがなければ、効果的なアクションプランは設定できない。</p>
+    </blockquote>
+
+    <h3>7-3. コンテキストとコンテンツ</h3>
+    <div class="compare">
+      <div class="cbox pos">
+        <div class="chead">コンテキスト（枠組み）</div>
+        <ul>
+          <li>抽象度が高い原則</li>
+          <li>ブレイクスルー・6STEPなど</li>
+          <li>これが機能してこそコンテンツが機能する</li>
+        </ul>
+      </div>
+      <div class="cbox pos">
+        <div class="chead">コンテンツ（施策）</div>
+        <ul>
+          <li>具体的な施策・言葉・アクション</li>
+          <li>コンテキストから生まれる</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote>
+      <p>「学んだだけで人生が変わるなら、誰も苦労しない。本当に変える人は、抽象を具体に変え、行動にまで落とし込み、やり切る人。」</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- SECTION 8 -->
+<section class="section" id="s8">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">08 — Efficacy & Culture</div>
+      <h2>エフィカシーとカルチャーの設計</h2>
+    </div>
+
+    <h3>8-1. エフィカシー（個人）</h3>
+    <p><strong>エフィカシー（Efficacy）：</strong>GOAL達成に対する「自己能力の自己評価」＝「自分ならできる」という未来への自信。</p>
+
+    <div class="compare">
+      <div class="cbox pos">
+        <div class="chead">エフィカシーが高い組織</div>
+        <ul><li>GOAL達成率が高い</li><li>GOODを伝え合う文化</li></ul>
+      </div>
+      <div class="cbox neg">
+        <div class="chead">エフィカシーが低い組織</div>
+        <ul><li>GOAL達成率が低い</li><li>ネガティブセルフトークが蔓延</li></ul>
+      </div>
+    </div>
+
+    <h3>8-2. コレクティブエフィカシー（組織）</h3>
+    <p>個人のエフィカシーを超えて、<strong>チーム・組織全体が「自分たちならGOAL達成できる」と信じている状態。</strong></p>
+
+    <blockquote>
+      <p>「私たちはGOALを達成する自信がある」→ 行動が活性化 → 結果が生まれる<br>
+      「私たちはGOALを達成する自信がない」→ 行動が萎縮 → 結果が出ない</p>
+    </blockquote>
+
+    <h3>8-3. GOOD 9:1 の実践</h3>
+    <p><strong>「GOOD（できたこと・進んだこと・成長したこと）を9割・課題の指摘を1割」で伝える。</strong></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>論理の類型</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><strong>因果関係</strong></td><td>原因と結果を関係づける（なぜGOODが生まれたのかを構造的に理解する）</td></tr>
+          <tr><td><strong>言い換え</strong></td><td>具体と抽象を言い換える（小さな行動が大きな原則にどう結びつくかを見る）</td></tr>
+          <tr><td><strong>構造化</strong></td><td>部分と全体を構造化する（個人の行動がチームの成果にどう貢献したかを見る）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8-4. 賞賛のカルチャー（GOODの6レイヤー）</h3>
+    <div class="step-list">
+      <div class="step-item"><div class="step-num-wrap"><div class="step-num">01</div><div class="step-line"></div></div><div class="step-body"><div class="stitle">言葉</div><div class="sdesc">何を言ったか</div></div></div>
+      <div class="step-item"><div class="step-num-wrap"><div class="step-num">02</div><div class="step-line"></div></div><div class="step-body"><div class="stitle">思考</div><div class="sdesc">どう考えたか</div></div></div>
+      <div class="step-item"><div class="step-num-wrap"><div class="step-num">03</div><div class="step-line"></div></div><div class="step-body"><div class="stitle">行動</div><div class="sdesc">どう動いたか</div></div></div>
+      <div class="step-item"><div class="step-num-wrap"><div class="step-num">04</div><div class="step-line"></div></div><div class="step-body"><div class="stitle">人格</div><div class="sdesc">どんな人間性か</div></div></div>
+      <div class="step-item"><div class="step-num-wrap"><div class="step-num">05</div><div class="step-line"></div></div><div class="step-body"><div class="stitle">環境</div><div class="sdesc">どんな影響を与えているか</div></div></div>
+      <div class="step-item"><div class="step-num-wrap"><div class="step-num">06</div></div><div class="step-body"><div class="stitle">人生</div><div class="sdesc">どんな人生を生きているか</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9 -->
+<section class="section" id="s9">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">09 — Language & Culture</div>
+      <h2>言葉が組織をつくる</h2>
+    </div>
+
+    <h3>9-1. 「すみません」から「ありがとう」へ</h3>
+    <div class="compare">
+      <div class="cbox neg">
+        <div class="chead">すみません文化（減点文化）</div>
+        <ul>
+          <li>萎縮・防御・減点回避・ミス回避</li>
+          <li>基準：「迷惑をかけない」</li>
+          <li>空気読み・挑戦減少・発言萎縮・ミス隠し</li>
+        </ul>
+      </div>
+      <div class="cbox pos">
+        <div class="chead">ありがとう文化（加点文化）</div>
+        <ul>
+          <li>承認・貢献・挑戦・加点思考</li>
+          <li>基準：「価値を与え合う」</li>
+          <li>挑戦・協力・承認・心理的安全性・貢献循環</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote>
+      <p><strong>「今日の一言が、会社の未来を作る」</strong></p>
+    </blockquote>
+
+    <h4>言葉が文化を形成する3つの科学的根拠</h4>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">01</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="stitle">言語相対性仮説（サピア＝ウォーフ仮説）</div>
+          <div class="sdesc">人が使う言語によって認知・思考・価値観が変化する</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">02</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="stitle">認知的再評価（Cognitive Reframing）</div>
+          <div class="sdesc">使う言葉が感情・解釈・行動を変える</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">03</div></div>
+        <div class="step-body">
+          <div class="stitle">自己知覚理論（Self-Perception Theory）</div>
+          <div class="sdesc">人は「自分の発言」を見て、自分自身を認識する</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>9-2. 宣言型コミュニケーション</h3>
+    <div class="compare">
+      <div class="cbox neg">
+        <div class="chead">弱い表現（保険のある言葉）</div>
+        <ul><li>〜したい / 〜なりたい</li><li>〜と思います</li><li>〜かもしれない</li></ul>
+      </div>
+      <div class="cbox pos">
+        <div class="chead">強い表現（宣言）</div>
+        <ul><li>〜します / 〜なります</li><li>〜やります</li><li>〜です（言い切る）</li></ul>
+      </div>
+    </div>
+
+    <blockquote>
+      <p>語尾は「話し方」ではなく、自己認識設計。組織は「日常の語尾」で作られる。</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- SECTION 10 -->
+<section class="section" id="s10">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-en">10 — Roadmap</div>
+      <h2>組織変革の全体ロードマップ</h2>
+    </div>
+
+    <h3>10-1. 創発型組織の4レベル</h3>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">L1</div><div class="step-line"></div></div>
+        <div class="step-body"><div class="stitle">依存型</div><div class="sdesc">指示待ち・言われたことだけやる</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">L2</div><div class="step-line"></div></div>
+        <div class="step-body"><div class="stitle">自立型</div><div class="sdesc">自分の役割はこなす・指示がなくても動ける</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">L3</div><div class="step-line"></div></div>
+        <div class="step-body"><div class="stitle">自律型</div><div class="sdesc">自ら考えて行動する・問題を自分で解決する</div></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">L4</div></div>
+        <div class="step-body">
+          <div class="stitle">創発型 — ミズカラが目指す状態</div>
+          <div class="sdesc">GOALに向かって組織全体が自走し、新たな価値を生み出し続ける</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>10-2. 創発型組織への5STEP</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>STEP</th><th>テーマ</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td><strong>レントゲン</strong></td><td>現状の組織・事業の数字・事実を正確に把握する</td></tr>
+          <tr><td>02</td><td><strong>コンテキストシフト</strong></td><td>現状の前提・枠組みを書き換える（ブレイクスルー）</td></tr>
+          <tr><td>03</td><td><strong>GOAL設定</strong></td><td>現状の外側の定性・定量GOALをリーダー全員で合意する</td></tr>
+          <tr><td>04</td><td><strong>チーム編成</strong></td><td>ブレイクスルー領域ごとにリーダーを設定しオーナーシップを持たせる</td></tr>
+          <tr><td>05</td><td><strong>6STEPの定着</strong></td><td>思考の6ステップを組織に根付かせ、自走サイクルを回し続ける</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>10-3. 組織変革の成功サイクル</h3>
+    <div class="flow">
+      <div class="flow-item"><div class="flow-left"><div class="flow-badge">1</div><div class="flow-connector"></div></div><div class="flow-text"><strong>現状の外側のGOAL設定</strong>（ブレイクスルー）</div></div>
+      <div class="flow-item"><div class="flow-left"><div class="flow-badge">2</div><div class="flow-connector"></div></div><div class="flow-text"><strong>レントゲン</strong>（事実・データの正確な把握）</div></div>
+      <div class="flow-item"><div class="flow-left"><div class="flow-badge">3</div><div class="flow-connector"></div></div><div class="flow-text"><strong>コンテキストシフト</strong>（枠組みの書き換え）</div></div>
+      <div class="flow-item"><div class="flow-left"><div class="flow-badge">4</div><div class="flow-connector"></div></div><div class="flow-text"><strong>戦略の意思決定</strong>（何をやる・やらないかの選択）</div></div>
+      <div class="flow-item"><div class="flow-left"><div class="flow-badge">5</div><div class="flow-connector"></div></div><div class="flow-text"><strong>アクションプランへの合意</strong>（100%コントロール可能）</div></div>
+      <div class="flow-item"><div class="flow-left"><div class="flow-badge">6</div><div class="flow-connector"></div></div><div class="flow-text"><strong>実行と進捗管理</strong>（6STEP × GOOD 9:1カルチャー）</div></div>
+      <div class="flow-item"><div class="flow-left"><div class="flow-badge">7</div><div class="flow-connector"></div></div><div class="flow-text"><strong>フィードフォワード</strong>（未来志向の振り返り）</div></div>
+      <div class="flow-item"><div class="flow-left"><div class="flow-badge">∞</div></div><div class="flow-text"><strong>コレクティブエフィカシーの維持・強化</strong> → GOALの進化・組織の成長</div></div>
+    </div>
+
+    <blockquote>
+      <p><strong>変革の核心：</strong>リーダー自身のBeが変わらなければ、組織のBeは変わらない。コーチングは「リーダーの認知を変えること」から始まる。</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="summary-section" id="summary">
+  <div class="summary-inner">
+    <div class="section-en">Summary</div>
+    <h2>まとめ：ミズカラ理論の核心</h2>
+
+    <div class="summary-grid">
+      <div class="summary-col">
+        <h3>個人変革の核心</h3>
+        <ol>
+          <li><strong>GOALを自分のものとして持つ</strong>（やらされからやりたいへ）</li>
+          <li><strong>脳の機能を理解してコントロールする</strong>（現状維持バイアスは脳の機能）</li>
+          <li><strong>事実と解釈を分け、フィードフォワードで動く</strong></li>
+          <li><strong>GOALではなくアクションにコミットする</strong></li>
+          <li><strong>体現する</strong>（知っているだけでは何も変わらない）</li>
+        </ol>
+      </div>
+      <div class="summary-col">
+        <h3>組織変革の核心</h3>
+        <ol>
+          <li><strong>Beから変える</strong>（行動・結果ではなく在り方・認知から）</li>
+          <li><strong>心理的安全性を土台にする</strong></li>
+          <li><strong>GOALを全員で自分事化する</strong>（合意の意思決定）</li>
+          <li><strong>カルチャーを意図的に設計する</strong>（言葉と行動で形成する）</li>
+          <li><strong>6STEPで自走サイクルを回す</strong>（自分たちで創発する）</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="mission-box">
+      <p>
+        <strong>変わり続ける時代に、変わり続ける組織をつくる。</strong>
+        知識でも手段でもなく、人間の在り方を根本から変え、組織のカルチャーを変革する。<br>
+        組織のメンバー全員が、組織のGOALと自分の人生に熱狂して本気で生きている。<br>
+        そんな組織を、日本中に増やす。
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  株式会社ミズカラ（Mizukara, Inc.）&ensp;|&ensp;JCC 認知科学コーチ養成講座&ensp;|&ensp;組織コーチングプログラム 理論体系
+</footer>
+
+<script>
+  // Sticky nav active state
+  const links = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section[id], div[id]');
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.style.color = '');
+        const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (a) a.style.color = 'var(--blue)';
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
